@@ -25,8 +25,7 @@ every package and fixes the gap.
 ## The catch
 
 You can't just `zip -u` the JAR. JetBrains' bundled-plugin JARs carry a
-5-byte ZIP archive comment of the form `\x04 XX YY e \x00`. The IntelliJ
-classloader (`PathClassLoader` / `ImmutableZipFile`) requires the marker to
+few-byte ZIP archive comment. The IntelliJ classloader requires the marker to
 be present; standard zip tools strip it; without it, every class lookup in
 the JAR raises `ClassNotFoundException` and the IDE's markdown plugin fails
 to load entirely.
